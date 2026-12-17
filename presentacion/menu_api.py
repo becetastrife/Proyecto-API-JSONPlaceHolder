@@ -16,6 +16,11 @@ from presentacion.presentacion_album import (
     eliminar_album,
 )
 
+from presentacion.presentacion_comments import menu_comments
+
+from presentacion.presentacion_todos import menu_todos
+
+""" /// MENU DE LOS CODIGOS /// """
 
 def menu_posts():
     """Solicita y ejecuta una operación GET o CRUD para el grupo posts."""
@@ -86,6 +91,12 @@ def menu_principal():
             elif grupo == "albums":
                 menu_albums()
                 continue
+            elif grupo == "comments":
+                menu_comments()
+                continue
+            elif grupo == "todos":
+                menu_todos()
+                continue
             else:
                 print(
                     f"Las operaciones para '{grupo}' deben ser implementadas "
@@ -94,5 +105,5 @@ def menu_principal():
             return grupo
 
         print("Opción no válida. Intente nuevamente.")
-        
+
         

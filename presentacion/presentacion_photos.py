@@ -38,7 +38,7 @@ def listar_photos_ui():
         return
     
     tabla = PrettyTable()
-    tabla.field_names = {"ID", "Album ID", "Titulo", "URL"}
+    tabla.field_names = ["ID", "Album ID", "Titulo", "URL"]
     for item in resultado:
         tabla.add_row([
             item.get("id"),
@@ -47,7 +47,7 @@ def listar_photos_ui():
             recortar(item.get("url", ""), 40),
             
         ])
-        print(tabla)
+    print(tabla)
         
 def buscar_photo_ui():
     photo_id = pedir_entero("Ingrese el ID de la foto: ")
@@ -64,7 +64,7 @@ def buscar_photo_ui():
         return
     
     tabla = PrettyTable()
-    tabla.field_names = {"ID", "Album ID", "Titulo", "URL", "Thumbnail"}
+    tabla.field_names = ["ID", "Album ID", "Titulo", "URL", "Thumbnail"]
     tabla.add_row([
         resultado.get("id"),
         resultado.get("albumId"),

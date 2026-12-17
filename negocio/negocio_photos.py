@@ -34,7 +34,7 @@ def crear_photo(album_id: int, title: str, url: str, thumbnail_url: str | None =
         "albumId": album_id,
         "title": title, 
         "url": url, 
-        "thumbnail": thumbnail_url or url,
+        "thumbnailUrl": thumbnail_url or url,
 
     }
     return solicitud("POST", URL_PHOTOS, payload=payload)
@@ -45,7 +45,7 @@ def actualizar_photo(photo_id: int, album_id: int, title: str, url: str, thumbna
         "albumId": album_id,
         "title": title,
         "url": url,
-        "thumbnail": thumbnail_url or url,
+        "thumbnailUrl": thumbnail_url or url,
         
     }
     return solicitud("PUT", f"{URL_PHOTOS}/{photo_id}", payload=payload)

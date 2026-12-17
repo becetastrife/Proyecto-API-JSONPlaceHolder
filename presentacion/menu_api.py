@@ -1,12 +1,19 @@
 """Menús para seleccionar grupos de datos y operaciones de JSONPlaceholder."""
 
 from auxiliares import grupos
-from presentación.presentacion_posts import (
+from presentacion.presentacion_posts import (
     obtener_posts,
     obtener_post_por_id,
     crear_post,
     actualizar_post,
     eliminar_post
+)
+from presentacion.presentacion_album import (
+    mostrar_albums,
+    mostrar_album_por_id,
+    crear_album,
+    actualizar_album,
+    eliminar_album,
 )
 
 
@@ -34,6 +41,33 @@ def menu_posts():
         else:
             print("Opción no válida. Intente nuevamente.")
 
+def menu_albums():
+    while True:
+        print("\n--- MENÚ ÁLBUMES ---")
+        print("1. Listar álbumes")
+        print("2. Buscar álbum por ID")
+        print("3. Crear álbum")
+        print("4. Actualizar álbum")
+        print("5. Eliminar álbum")
+        print("0. Volver")
+
+        opcion = input("Elige una opción: ").strip()
+
+        if opcion == "1":
+            mostrar_albums()
+        elif opcion == "2":
+            mostrar_album_por_id()
+        elif opcion == "3":
+            crear_album()
+        elif opcion == "4":
+            actualizar_album()
+        elif opcion == "5":
+            eliminar_album()
+        elif opcion == "0":
+            break
+        else:
+            print("Opción no válida.")
+        
 
 def menu_principal():
     """Solicita y devuelve un grupo de datos de JSONPlaceholder."""
@@ -49,6 +83,9 @@ def menu_principal():
             if grupo == "posts":
                 menu_posts()
                 continue
+            elif grupo == "albums":
+                menu_albums()
+                continue
             else:
                 print(
                     f"Las operaciones para '{grupo}' deben ser implementadas "
@@ -57,3 +94,5 @@ def menu_principal():
             return grupo
 
         print("Opción no válida. Intente nuevamente.")
+        
+        

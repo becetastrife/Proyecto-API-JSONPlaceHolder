@@ -20,6 +20,10 @@ from presentacion.presentacion_comments import menu_comments
 
 from presentacion.presentacion_todos import menu_todos
 
+from presentacion.presentacion_photos import menu_photos
+
+from presentacion.presentacion_users import menu_users
+
 """ /// MENU DE LOS CODIGOS /// """
 
 def menu_posts():
@@ -96,6 +100,12 @@ def menu_principal():
                 continue
             elif grupo == "todos":
                 menu_todos()
+                continue
+            elif grupo == "photos":
+                menu_photos()
+                continue
+            elif grupo == "users":
+                menu_users()
                 continue
             else:
                 print(

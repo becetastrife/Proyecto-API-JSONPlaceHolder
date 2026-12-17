@@ -1,4 +1,5 @@
 import requests
+from prettytable import PrettyTable
 
 URL_TODOS = 'https://jsonplaceholder.typicode.com/todos'
 
@@ -61,7 +62,3 @@ def eliminar_todo(todo_id: int, timeout: int = 10):
     except requests.RequestException as error:
         return False, f"Error al eliminar la tarea: {error}"
     
-
-""""" //// FUNCIONES CRUD //// """""
-
-

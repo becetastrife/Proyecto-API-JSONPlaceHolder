@@ -1,5 +1,4 @@
 import requests
-from prettytable import PrettyTable
 from auxiliares import todos_url
 
 def listar_todos(timeout: int = 10):

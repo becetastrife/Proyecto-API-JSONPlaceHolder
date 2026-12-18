@@ -8,13 +8,6 @@ from presentacion.presentacion_posts import (
     actualizar_post,
     eliminar_post
 )
-from presentacion.presentacion_album import (
-    mostrar_albums,
-    mostrar_album_por_id,
-    crear_album,
-    actualizar_album,
-    eliminar_album,
-)
 
 """ /// MENU DE LOS CODIGOS /// """
 from presentacion.presentacion_album import menu_albums

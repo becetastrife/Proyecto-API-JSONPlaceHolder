@@ -23,14 +23,35 @@ def pedir_texto(mensaje):
         print("Este campo no puede quedar vacio.")
         
 def mostrar_albums():
+    ok, resultado = get_albums()
+    if not ok:
+        print(resultado)
+        return
+    if not resultado:
+        print("la API no devolvio albumes")
+        return
+        
     tabla = PrettyTable()
-    get_albums(tabla)
+    tabla.field_names = ["Id", "Id Usuario", "Titulo"]
+    tabla.max_width = {
+        "Id": 10,
+        "Id Usuario": 12,
+        "Titulo": 60,
+    }
+    
+    for album in resultado:
+        tabla.add_row ([album.get("id"), album.get("userId"), album.get("title")])
+        
     print(tabla)
-                   
+        
+        
 def mostrar_album_por_id():
-    album_id = pedir_entero("ID del Album: ")
-    album = get_album_by_id(album_id)
-    if album:
+    album_id = pedir_entero("ID del álbum: ")
+    ok, album = get_album_by_id(album_id)
+    if not ok:
+        print(album)
+        return
+    if isinstance(album, dict) and album:
         tabla = PrettyTable()
         tabla.field_names = ["Id", "Id Usuario", "Titulo"]
         tabla.add_row([album.get("id"), album.get("userId"), album.get("title")])
@@ -38,18 +59,31 @@ def mostrar_album_por_id():
         
 def crear_album():
     user_id = pedir_entero("ID de usuario: ")
-    title = pedir_texto("Titulo del Album: ")
-    post_albums(user_id, title)
+    title = pedir_texto("Título del álbum: ")
+    ok, resultado = post_albums(user_id, title)
+    if not ok:
+        print(resultado)
+        return
+    print("Álbum creado con éxito.")
+    if isinstance(resultado, dict) and resultado:
+        print(f"Info del álbum: {resultado}")
     
 def actualizar_album():
-    album_id = pedir_entero("ID del album a actualizar: ")
+    album_id = pedir_entero("ID del álbum a actualizar: ")
     user_id = pedir_entero("Nuevo ID de usuario: ")
-    title = pedir_texto("Nuevo titulo del album: ")
-    update_album(album_id, user_id, title)
+    title = pedir_texto("Nuevo título del álbum: ")
+    ok, resultado = update_album(album_id, user_id, title)
+    if not ok:
+        print(resultado)
+        return
+    print("Álbum actualizado con éxito.")
+    if isinstance(resultado, dict) and resultado:
+        print(f"Info del álbum: {resultado}")
     
 def eliminar_album():
     album_id = pedir_entero("ID del álbum a eliminar: ")
-    delete_album(album_id)
+    ok, mensaje = delete_album(album_id)
+    print(mensaje)
 
 def menu_albums():
     while True:

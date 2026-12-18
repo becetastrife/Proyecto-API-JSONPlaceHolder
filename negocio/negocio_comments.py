@@ -1,11 +1,13 @@
 import requests
+from auxiliares import comments_url
 
-URL_COMMENTS = "https://jsonplaceholder.typicode.com/comments"
+def es_respuesta_exitosa(respuesta) -> bool:
+    return 200 <= respuesta.status_code < 300
 
 def listar_comentarios():
     try:
-        respuesta = requests.get(URL_COMMENTS, timeout=10)
-        if respuesta.status_code == 200:
+        respuesta = requests.get(comments_url, timeout=10)
+        if es_respuesta_exitosa(respuesta):
             return respuesta.json()
         return None
     except requests.RequestException:
@@ -13,8 +15,8 @@ def listar_comentarios():
     
 def buscar_comentario_por_id(id_comentario):
     try:
-        respuesta = requests.get(f"{URL_COMMENTS}/{id_comentario}", timeout=10)
-        if respuesta.status_code == 200:
+        respuesta = requests.get(f"{comments_url}/{id_comentario}", timeout=10)
+        if es_respuesta_exitosa(respuesta):
             return respuesta.json()
         return None
     except requests.RequestException:
@@ -29,11 +31,14 @@ def crear_comentario(post_id, name, email, body):
         "email": email,
         "body": body,
     }
-    respuesta = requests.post(URL_COMMENTS, json=datos, timeout=10)
-    if respuesta.status_code == 201:
-           return respuesta.json()
-    return None
-   
+    try:
+        respuesta = requests.post(comments_url, json=datos, timeout=10)
+        if es_respuesta_exitosa(respuesta):
+            return respuesta.json()
+        return None
+    except requests.RequestException:
+        return None
+    
 def actualizar_comentario(id_comentario, post_id, name, email, body):
     datos = {
         "id": id_comentario,
@@ -42,14 +47,21 @@ def actualizar_comentario(id_comentario, post_id, name, email, body):
         "email": email,
         "body": body,
     }
-    respuesta = requests.put(f"{URL_COMMENTS}/{id_comentario}", json=datos, timeout=10)
-    if respuesta.status_code == 200:
-        return respuesta.json()
-    return None
+    try:
+        respuesta = requests.put(f"{comments_url}/{id_comentario}", json=datos, timeout=10)
+        if es_respuesta_exitosa(respuesta):
+            return respuesta.json()
+        return None
+    except requests.RequestException:
+        return None
 
 def eliminar_comentario(id_comentario):
-    respuesta = requests.delete(f"{URL_COMMENTS}/{id_comentario}", timeout=10)
-    return respuesta.status_code in (200, 204)
+    try:
+        respuesta = requests.delete(f"{comments_url}/{id_comentario}", timeout=10)
+        return es_respuesta_exitosa(respuesta)
+    except requests.RequestException:
+        return False 
+    
    
 
 

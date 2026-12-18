@@ -93,7 +93,7 @@ def crear_todo_ui():
         print(resultado)
         return
     
-    print(f"Tarea creada con exito (ID asignado: {resultado.get('id')}),")
+    print(f"Tarea creada con exito (ID asignado: {resultado.get('id')}).")
     
 def actualizar_todo_ui():
     todo_id = pedir_entero("Ingrese el ID de la tarea a actualizar: ")
@@ -118,7 +118,7 @@ def actualizar_todo_ui():
         print(resultado)
         return
     
-    print(f"Tarea actualizada con exito (ID: {resultado.get('id')}),")
+    print(f"Tarea actualizada con exito (ID: {resultado.get('id')}).")
     
 def eliminar_todo_ui():
     todo_id = pedir_entero("Ingrese el ID de la tarea a eliminar: ")

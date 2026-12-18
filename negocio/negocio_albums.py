@@ -47,14 +47,21 @@ def post_albums(user_id, title):
         "userId": user_id, 
         "title": title,
     }
-    respuesta = requests.post(albums_url, json=album)
-    
+    try: 
+        respuesta = requests.post(albums_url, json=album, timeout=10)
+    except requests.RequestException as error:
+        print(f"Error de conexion al crear el album: {error}")
+        return
+            
     if respuesta_exitosa(respuesta):
         print("Album creado con exito:")
         if respuesta.content:
             print(f"info del Album: {respuesta.json()}")
         else:
-            print("No se pudo crear el album")
+            print("la API respondio sin contenido adicional.")
+    else:
+        print(f"No se pudo crear el album (codigo HTTP {respuesta.status_code}).")
+            
             
 def update_album(album_id, user_id, title):
     album = {

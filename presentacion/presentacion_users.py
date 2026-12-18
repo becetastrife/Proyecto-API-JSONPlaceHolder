@@ -135,7 +135,7 @@ def crear_user_ui():
     print(f"Usuario creado con exito (ID asignado: {resultado.get('id')}).")
     
 def actualizar_user_ui():
-    user_id = pedir_entero("Ingrese el ID del numero a actualizar: ")
+    user_id = pedir_entero("Ingrese el ID del usuario a actualizar: ")
     if user_id is None:
         return
     

@@ -1,13 +1,16 @@
 import requests 
-
-URL_PHOTOS = 'https://jsonplaceholder.typicode.com/photos'
+from auxiliares import photos_url
 
 TIMEOUT = 10
+
+def es_respuesta_exitosa(respuesta) -> bool:
+    """Indica si el código HTTP pertenece al rango 2xx."""
+    return 200 <= respuesta.status_code < 300
 
 def solicitud(metodo: str, url: str, payload: dict | None = None):
     try:
         respuesta = requests.request(metodo, url, json=payload, timeout=TIMEOUT)
-        if respuesta.status_code not in (200, 201):
+        if not es_respuesta_exitosa(respuesta):
             return False, f"Error HTTP {respuesta.status_code} al comunicarse con la API."
         
         if not respuesta.text.strip():
@@ -24,10 +27,10 @@ def solicitud(metodo: str, url: str, payload: dict | None = None):
         return False, "La respuesta de la API no tiene formato JSON valido."
     
 def listar_photos():
-    return solicitud("GET", URL_PHOTOS)
+    return solicitud("GET", photos_url)
 
 def buscar_photos_por_id(photo_id: int):
-    return solicitud("GET", f"{URL_PHOTOS}/{photo_id}")
+    return solicitud("GET", f"{photos_url}/{photo_id}")
 
 def crear_photo(album_id: int, title: str, url: str, thumbnail_url: str | None = None):
     payload = {
@@ -37,7 +40,7 @@ def crear_photo(album_id: int, title: str, url: str, thumbnail_url: str | None =
         "thumbnailUrl": thumbnail_url or url,
 
     }
-    return solicitud("POST", URL_PHOTOS, payload=payload)
+    return solicitud("POST", photos_url, payload=payload)
 
 def actualizar_photo(photo_id: int, album_id: int, title: str, url: str, thumbnail_url: str | None = None):
     payload = {
@@ -48,10 +51,10 @@ def actualizar_photo(photo_id: int, album_id: int, title: str, url: str, thumbna
         "thumbnailUrl": thumbnail_url or url,
         
     }
-    return solicitud("PUT", f"{URL_PHOTOS}/{photo_id}", payload=payload)
+    return solicitud("PUT", f"{photos_url}/{photo_id}", payload=payload)
 
 def eliminar_photo(photo_id: int):
-    ok, data = solicitud("DELETE", f"{URL_PHOTOS}/{photo_id}")
+    ok, data = solicitud("DELETE", f"{photos_url}/{photo_id}")
     if not ok:
         return False, data
     return True, f"Foto con ID {photo_id} eliminado correctamente. "

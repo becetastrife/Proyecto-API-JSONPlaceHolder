@@ -16,6 +16,9 @@ from presentacion.presentacion_album import (
     eliminar_album,
 )
 
+""" /// MENU DE LOS CODIGOS /// """
+from presentacion.presentacion_album import menu_albums
+
 from presentacion.presentacion_comments import menu_comments
 
 from presentacion.presentacion_todos import menu_todos
@@ -24,7 +27,6 @@ from presentacion.presentacion_photos import menu_photos
 
 from presentacion.presentacion_users import menu_users
 
-""" /// MENU DE LOS CODIGOS /// """
 
 def menu_posts():
     """Solicita y ejecuta una operación GET o CRUD para el grupo posts."""
@@ -50,33 +52,6 @@ def menu_posts():
         else:
             print("Opción no válida. Intente nuevamente.")
 
-def menu_albums():
-    while True:
-        print("\n--- MENÚ ÁLBUMES ---")
-        print("1. Listar álbumes")
-        print("2. Buscar álbum por ID")
-        print("3. Crear álbum")
-        print("4. Actualizar álbum")
-        print("5. Eliminar álbum")
-        print("0. Volver")
-
-        opcion = input("Elige una opción: ").strip()
-
-        if opcion == "1":
-            mostrar_albums()
-        elif opcion == "2":
-            mostrar_album_por_id()
-        elif opcion == "3":
-            crear_album()
-        elif opcion == "4":
-            actualizar_album()
-        elif opcion == "5":
-            eliminar_album()
-        elif opcion == "0":
-            break
-        else:
-            print("Opción no válida.")
-        
 
 def menu_principal():
     """Solicita y devuelve un grupo de datos de JSONPlaceholder."""

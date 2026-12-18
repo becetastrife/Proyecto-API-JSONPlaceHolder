@@ -1,6 +1,4 @@
 from prettytable import PrettyTable
-from negocio.negocio_comments import listar_comentarios, buscar_comentario_por_id
-
 from negocio.negocio_comments import (
     listar_comentarios,
     buscar_comentario_por_id,
@@ -10,15 +8,19 @@ from negocio.negocio_comments import (
 )
 
 def recortar(texto, limite=45):
-    texto = str(texto).replace("/n", " ").strip()
+    texto = str(texto).replace("\n", " ").strip()
     if len(texto) > limite:
         return texto[:limite] + "..."
     return texto
 
 def mostrar_comentarios():
     comentarios = listar_comentarios()
-    if not comentarios:
+    if comentarios is None:
         print("No se pudo obtener los comentarios.")
+        return
+    
+    if len(comentarios) == 0:
+        print("No hay comentarios disponibles.")
         return
     
     tabla = PrettyTable()

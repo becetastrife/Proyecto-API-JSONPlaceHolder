@@ -5,11 +5,9 @@ from prettytable import PrettyTable
 
 from auxiliares.urls import posts_url
 
-
 def _respuesta_exitosa(respuesta):
     """Indica si el código HTTP corresponde a una respuesta exitosa."""
     return 200 <= respuesta.status_code < 300
-
 
 def get_posts(tabla:PrettyTable):
     """Carga las publicaciones en la tabla recibida y la devuelve."""
@@ -61,8 +59,8 @@ def post_posts(userId, title, body):
         print('Publicación creada con éxito:')
         if respuesta.content:
             print(f'Info de la publicación: {respuesta.json()}')
-    else:
-        print('No se pudo crear la publicación.')
+        else: 
+            print('No se pudo crear la publicación.')
 
 def update_post(post_id, user_id, title, body):
     """Actualiza los datos de una publicación existente."""
